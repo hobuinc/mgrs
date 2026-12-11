@@ -161,7 +161,7 @@ jobs:
       working-directory: .
       run: uv run --no-project --python 3.13 python scripts/sync_versions.py --tag "$RELEASE_TAG"
 
-    - uses: actions/setup-node@v7.1.0
+    - uses: actions/setup-node@v7.2.0
       with:
         node-version: '24'
         cache: npm
