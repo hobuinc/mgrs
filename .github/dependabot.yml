@@ -5,8 +5,10 @@ updates:
     schedule:
       interval: daily
   - package-ecosystem: "pip"
+    # Only list directories that hold pip pins. The "/" job also discovers
+    # requirements files in subdirectories, which duplicated every /ci and
+    # /benchmarks bump as a second PR.
     directories:
-      - "/"
       - "/benchmarks"
       - "/ci"
     schedule:
