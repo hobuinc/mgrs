@@ -96,3 +96,28 @@ def test_all_native_entry_points_share_projection_state_safely():
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(work, range(200)))
+
+
+@pytest.mark.parametrize(
+    ("dms", "expected"),
+    [
+        ("321942.29N", 32.328414),
+        ("321942.29S", -32.328414),
+        ("671328.35W", -67.224542),
+        ("W671328.35", -67.224542),
+        ("321942.29n", 32.328414),
+        ("321942.29", 32.328414),
+        ("+321942.29", 32.328414),
+        ("-321942.29", -32.328414),
+        ("-321942", -32.328333),
+        ("-1030000", -103.0),
+    ],
+)
+def test_dmstodd_hemisphere_or_sign(dms, expected):
+    assert mgrs.MGRS().dmstodd(dms) == pytest.approx(expected, abs=1e-6)
+
+
+@pytest.mark.parametrize("dms", ["", "N", "1942N", "abc", "32d19m42s", "32.5N"])
+def test_dmstodd_rejects_other_text(dms):
+    with pytest.raises(mgrs.core.MGRSError):
+        mgrs.MGRS().dmstodd(dms)
