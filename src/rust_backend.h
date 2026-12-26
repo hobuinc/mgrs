@@ -33,5 +33,6 @@ std::uint32_t mgrs_rust_to_utm(const std::uint8_t *, std::size_t, std::int32_t *
                              std::uint8_t *, double *, double *);
 std::uint32_t mgrs_rust_from_utm(std::int64_t, std::uint8_t, double, double,
                                std::int32_t, std::uint8_t *);
+std::uint32_t mgrs_rust_dmstodd(const std::uint8_t *, std::size_t, double *);
 }
 #endif

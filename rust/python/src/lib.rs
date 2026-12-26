@@ -125,6 +125,24 @@ pub unsafe extern "C" fn mgrs_rust_inverse(
     })
 }
 
+/// # Safety
+/// dms points to len immutable bytes. degrees is a writable double, disjoint
+/// from dms. len fits isize.
+#[no_mangle]
+pub unsafe extern "C" fn mgrs_rust_dmstodd(dms: *const u8, len: usize, degrees: *mut f64) -> u32 {
+    boundary(|| {
+        // The conversion rejects non-ASCII text, so invalid UTF-8 may be replaced.
+        let text = String::from_utf8_lossy(unsafe { input(dms, len) });
+        match engine().dmstodd(&text) {
+            Ok(value) => {
+                unsafe { *degrees = value };
+                0
+            }
+            Err(e) => e.code,
+        }
+    })
+}
+
 /// Write UTF-8 WKT without a NUL terminator. On success, required receives the
 /// byte count. If capacity is too small, target is untouched; the caller retries
 /// with that size. Errors set required to zero and leave target untouched.
