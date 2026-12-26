@@ -36,7 +36,8 @@ class MGRS(_NativeMGRS):
         digits = whole + fraction
         # at least one degree digit, then two for the minutes and the seconds
         if len(whole) < 5 or not (digits.isascii() and digits.isdigit()):
-            raise core.MGRSError("unable to parse '%s' to decimal degrees" % dms)
+            msg = "unable to parse '%s' to decimal degrees" % dms
+            raise core.MGRSError(msg)
 
         seconds = float("%s.%s" % (whole[-2:], fraction))
         dd = float(whole[:-4]) + float(whole[-4:-2]) / 60.0 + seconds / 3600.0
