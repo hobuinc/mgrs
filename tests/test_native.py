@@ -117,7 +117,9 @@ def test_dmstodd_hemisphere_or_sign(dms, expected):
     assert mgrs.MGRS().dmstodd(dms) == pytest.approx(expected, abs=1e-6)
 
 
-@pytest.mark.parametrize("dms", ["", "N", "1942N", "abc", "32d19m42s", "32.5N"])
+@pytest.mark.parametrize(
+    "dms", ["", "N", "1942N", "abc", "32d19m42s", "32.5N"]
+)
 def test_dmstodd_rejects_other_text(dms):
     with pytest.raises(mgrs.core.MGRSError):
         mgrs.MGRS().dmstodd(dms)

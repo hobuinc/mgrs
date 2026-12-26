@@ -25,8 +25,8 @@ class MGRS(_NativeMGRS):
     def dmstodd(self, dms):
         """Convert compact DMS such as '321942.29N' to decimal degrees.
 
-        A trailing or leading hemisphere letter or a leading sign sets the sign;
-        W, S and '-' are negative.
+        A trailing or leading hemisphere letter or a leading sign sets the
+        sign; W, S and '-' are negative.
         """
         text = dms.strip().upper()
         is_negative = "W" in text or "S" in text or text.startswith("-")
@@ -34,9 +34,11 @@ class MGRS(_NativeMGRS):
 
         whole, _, fraction = number.partition(".")
         digits = whole + fraction
-        # at least one degree digit, then two for the minutes and two for the seconds
+        # at least one degree digit, then two for the minutes and the seconds
         if len(whole) < 5 or not (digits.isascii() and digits.isdigit()):
-            raise core.MGRSError("unable to parse '%s' to decimal degrees" % dms)
+            raise core.MGRSError(
+                "unable to parse '%s' to decimal degrees" % dms
+            )
 
         seconds = float("%s.%s" % (whole[-2:], fraction))
         dd = float(whole[:-4]) + float(whole[-4:-2]) / 60.0 + seconds / 3600.0
