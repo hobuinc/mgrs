@@ -237,6 +237,16 @@ struct MGRS {
         return py::module_::import("json").attr("loads")(text).cast<py::dict>();
     }
 
+    double dmstodd(const std::string &dms) const {
+        double degrees = 0;
+        const long status = convert([&] {
+            return mgrs_rust_dmstodd(
+                reinterpret_cast<const std::uint8_t *>(dms.data()), dms.size(), &degrees);
+        });
+        check_result(status, "Convert_DMS_To_Degrees");
+        return degrees;
+    }
+
     py::tuple mgrs_to_utm(py::handle code, const std::string &encoding) const {
         auto text = code_bytes(code, encoding.c_str());
         std::int32_t zone = 0;
@@ -375,6 +385,9 @@ PYBIND11_MODULE(_native, module, py::mod_gil_not_used()) {
         .def("MGRSToUTM", &MGRS::mgrs_to_utm, py::arg("MGRS"), py::arg("encoding") = "utf-8")
         .def("UTMToMGRS", &MGRS::utm_to_mgrs, py::arg("zone"), py::arg("hemisphere"),
              py::arg("easting"), py::arg("northing"), py::arg("MGRSPrecision") = 5)
+        .def("dmstodd", &MGRS::dmstodd, py::arg("dms"),
+             "Convert compact DMS such as '321942.29N' to decimal degrees. W, S and a "
+             "leading '-' are negative.")
         .def("toMGRSArray", &MGRS::to_mgrs_array, py::arg("points"),
              py::arg("inDegrees") = true, py::arg("MGRSPrecision") = 5,
              "Convert contiguous interleaved doubles to NUL-padded 15-byte records.")
